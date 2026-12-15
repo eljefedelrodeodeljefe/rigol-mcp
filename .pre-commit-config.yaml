@@ -1,3 +1,8 @@
+# commit-msg runs only the LLM commit review (scripts/commit-lint-llm.sh); every other hook
+# stays at pre-commit. `prek install` installs both hook types.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
@@ -55,3 +60,11 @@ repos:
         language: system
         types: [rust]
         pass_filenames: false
+
+      - id: commit-lint-llm
+        name: commit message and comments, LLM review (warns only; COMMIT_LLM_LINT=off)
+        entry: scripts/commit-lint-llm.sh
+        language: script
+        stages: [commit-msg]
+        always_run: true
+        verbose: true
