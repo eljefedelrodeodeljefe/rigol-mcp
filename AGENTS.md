@@ -17,8 +17,10 @@ Commit messages and the comments, docs and test descriptions a commit adds are w
 reader of the code, not for the session that produced them: no dates or places of a measurement,
 no particular unit (serial, firmware at hand, addresses), no private project, people or report
 names, no AI attribution. The commit-msg hook `scripts/commit-lint-llm.sh` reviews each commit
-against `scripts/commit-lint-llm.md` with the `claude` CLI and **only warns**: read its findings
-and amend (`git commit --amend`). `prek install` sets it up; `COMMIT_LLM_LINT=off` turns it off.
+against `scripts/commit-lint-llm.md` with an LLM and **only warns**: read its findings
+and amend (`git commit --amend`). Any harness works: `COMMIT_LLM_LINT_CMD` (a command reading the
+prompt on stdin) or `COMMIT_LLM_LINT_HARNESS` (claude, codex, gemini, opencode, llm, ollama),
+else the first found. `prek install` sets it up; `COMMIT_LLM_LINT=off` turns it off.
 
 ## Layout
 
